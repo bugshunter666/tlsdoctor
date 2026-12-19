@@ -73,16 +73,16 @@ chain; the missing intermediate is usually obvious the moment it is printed.
 ## Install
 
 ```
-pipx install tlsdoctor
+pipx install git+https://github.com/bugshunter666/tlsdoctor
 ```
 
 or:
 
 ```
-python3 -m pip install --user tlsdoctor
+python3 -m pip install --user git+https://github.com/bugshunter666/tlsdoctor
 ```
 
-Python 3.8 or newer. No dependencies outside the standard library. `openssl` is used, when
+No dependencies outside the standard library. Written for Python 3.8 or newer; run here on 3.10. `openssl` is used, when
 present, to read the full chain the server sends.
 
 ## Use it
