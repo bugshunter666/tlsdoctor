@@ -3,8 +3,10 @@
 Explain why a TLS connection fails, with the chain the server actually sent.
 
 ```
-pipx install tlsdoctor
+pipx install git+https://github.com/bugshunter666/tlsdoctor
 ```
+
+A PyPI package is coming; until then install from the repository.
 
 ```
 $ tlsdoctor internal.example.com:8443
