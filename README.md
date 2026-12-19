@@ -6,44 +6,42 @@ Explain why a TLS connection fails, with the chain the server actually sent.
 pipx install git+https://github.com/bugshunter666/tlsdoctor
 ```
 
-There is no PyPI package. Install from the repository. The name is unclaimed on PyPI, not ours.
+There is no PyPI package. The repository and its release are the only source; the name is
+unclaimed on PyPI, not ours.
 
 ```
-$ tlsdoctor internal.example.com:8443
 tlsdoctor 0.1.0
-  internal.example.com:8443  sni internal.example.com
+  127.0.0.1:46015  sni 127.0.0.1
 
 VERDICT
-  The chain ends at a self-signed certificate (Corp TLS Inspection CA) that is not in any
-  store on this machine. This is a private CA.
+  The chain ends at a self-signed certificate (localhost) that is not in any store on this machine. This is a private CA.
 
-CHAIN (2 certificates, from openssl)
-  [1] internal.example.com
-      issued by Corp TLS Inspection CA
-      valid 2026-01-04 to 2027-01-04
-  [2] Corp TLS Inspection CA (self-signed)
-      issued by Corp TLS Inspection CA
-      valid 2025-01-01 to 2030-01-01
+CHAIN (1 certificate, from openssl)
+  [1] localhost (self-signed)
+      issued by localhost
+      valid 2026-12-19 to 2036-12-16
       anchor: not in any store on this machine
       <-- the chain ends here, and this is not a trusted root
 
 STORES TRIED
   system     /etc/ssl/certs/ca-certificates.crt
-             FAIL  unable to get local issuer certificate
+             FAIL  self-signed certificate
   certifi    /usr/local/lib/python3.10/dist-packages/certifi/cacert.pem
              FAIL  self-signed certificate
 
 FIX
-  1. If this CA is expected (a company proxy or an internal service), add its root to the
-     store the client uses:
+  1. If this CA is expected (a company proxy or an internal service), add its root to the store the client uses:
        system:  copy the root to /usr/local/share/ca-certificates/ and run update-ca-certificates
        Python:  export REQUESTS_CA_BUNDLE=/path/to/root.pem
        Node:    export NODE_EXTRA_CA_CERTS=/path/to/root.pem
        Java:    keytool -importcert -alias corp -file root.pem -keystore $JAVA_HOME/lib/security/cacerts
 
 ENVIRONMENT
-  HTTPS_PROXY=http://proxy.internal:8080
+  SSL_CERT_DIR=/etc/ssl/certs
 ```
+
+_Captured from `tlsdoctor 127.0.0.1:<port>` against the self-signed certificate in `tests/fixtures/server.pem`, served by the test helper on a local port._
+
 
 ## Why this exists
 
@@ -82,7 +80,8 @@ or:
 python3 -m pip install --user git+https://github.com/bugshunter666/tlsdoctor
 ```
 
-No dependencies outside the standard library. Written for Python 3.8 or newer; run here on 3.10. `openssl` is used, when
+No dependencies outside the standard library. Written for Python 3.8 or newer; run here on
+3.10. `openssl` is used, when
 present, to read the full chain the server sends.
 
 ## Use it
