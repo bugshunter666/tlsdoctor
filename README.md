@@ -97,6 +97,8 @@ tlsdoctor example.com --json
 Exit codes: `0` the system store accepts the certificate, `1` a failure was diagnosed,
 `3` usage error.
 
+Code 2 is not used by this tool. A usage error exits 3, because the parser's default of 2 would otherwise be indistinguishable from a real result.
+
 ## How the chain check works
 
 The chain is read from `openssl s_client -showcerts` when openssl is installed, otherwise the

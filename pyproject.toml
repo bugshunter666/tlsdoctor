@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tlsdoctor"
-version = "0.1.0"
+version = "0.2.0"
 description = "Explain why a TLS connection fails, with the chain the server actually sent"
 readme = "README.md"
 requires-python = ">=3.8"
