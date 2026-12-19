@@ -6,7 +6,7 @@ Explain why a TLS connection fails, with the chain the server actually sent.
 pipx install git+https://github.com/bugshunter666/tlsdoctor
 ```
 
-A PyPI package is coming; until then install from the repository.
+There is no PyPI package. Install from the repository. The name is unclaimed on PyPI, not ours.
 
 ```
 $ tlsdoctor internal.example.com:8443
