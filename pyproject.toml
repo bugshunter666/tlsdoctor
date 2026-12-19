@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tlsdoctor"
+version = "0.1.0"
+description = "Explain why a TLS connection fails, with the chain the server actually sent"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Ahmed Ayman" }]
+keywords = ["tls", "ssl", "certificate", "diagnostics", "https", "cli"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Internet :: WWW/HTTP",
+]
+
+[project.scripts]
+tlsdoctor = "tlsdoctor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ahmedayman/tlsdoctor"
+
+[tool.setuptools]
+packages = ["tlsdoctor"]
