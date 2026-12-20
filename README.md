@@ -137,6 +137,9 @@ python3 -m unittest discover -s tests
 The live tests start a local TLS server with a self-signed fixture certificate, so they need
 no network.
 
+`tests/fixtures/server.key` is that certificate's private key. It was generated for the
+tests, it protects nothing, and it is committed on purpose so the suite runs offline.
+
 ## License
 
 MIT
