@@ -12,8 +12,8 @@ There is no PyPI package. The repository and its release are the only source; th
 unclaimed on PyPI, not ours.
 
 ```
-tlsdoctor 0.1.0
-  127.0.0.1:46015  sni 127.0.0.1
+tlsdoctor 0.2.0
+  127.0.0.1:46015  sni localhost
 
 VERDICT
   The chain ends at a self-signed certificate (localhost) that is not in any store on this machine. This is a private CA.
@@ -28,7 +28,7 @@ CHAIN (1 certificate, from openssl)
 STORES TRIED
   system     /etc/ssl/certs/ca-certificates.crt
              FAIL  self-signed certificate
-  certifi    /usr/local/lib/python3.10/dist-packages/certifi/cacert.pem
+  certifi    /tmp/venv/lib/python3.10/site-packages/certifi/cacert.pem
              FAIL  self-signed certificate
 
 FIX
