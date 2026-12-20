@@ -129,7 +129,7 @@ attempts are for: a store that accepts the chain has verified the signatures for
 ## Development
 
 ```
-git clone https://github.com/ahmedayman/tlsdoctor
+git clone https://github.com/bugshunter666/tlsdoctor
 cd tlsdoctor
 python3 -m unittest discover -s tests
 ```
