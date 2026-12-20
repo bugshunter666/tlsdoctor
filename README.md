@@ -1,5 +1,7 @@
 # tlsdoctor
 
+[![test](https://github.com/bugshunter666/tlsdoctor/actions/workflows/test.yml/badge.svg)](https://github.com/bugshunter666/tlsdoctor/actions/workflows/test.yml)
+
 Explain why a TLS connection fails, with the chain the server actually sent.
 
 ```
