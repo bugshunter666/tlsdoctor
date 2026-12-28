@@ -5,11 +5,8 @@
 Explain why a TLS connection fails, with the chain the server actually sent.
 
 ```
-pipx install git+https://github.com/bugshunter666/tlsdoctor
+pipx install tlsdoctor
 ```
-
-There is no PyPI package. The repository and its release are the only source; the name is
-unclaimed on PyPI, not ours.
 
 ```
 tlsdoctor 0.2.0
@@ -73,13 +70,13 @@ chain; the missing intermediate is usually obvious the moment it is printed.
 ## Install
 
 ```
-pipx install git+https://github.com/bugshunter666/tlsdoctor
+pipx install tlsdoctor
 ```
 
 or:
 
 ```
-python3 -m pip install --user git+https://github.com/bugshunter666/tlsdoctor
+python3 -m pip install --user tlsdoctor
 ```
 
 No dependencies outside the standard library. Written for Python 3.8 or newer; run here on
